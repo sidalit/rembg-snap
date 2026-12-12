@@ -1,6 +1,6 @@
 name: rembg
 base: core26
-version: '2.0.86'
+version: '2.0.92'
 title: rembg
 icon: snap/gui/rembg.png
 summary: Remove image backgrounds from the command line or a local web UI
