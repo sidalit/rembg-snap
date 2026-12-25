@@ -5,33 +5,36 @@ title: rembg
 icon: snap/gui/rembg.png
 summary: Remove image backgrounds from the command line or a local web UI
 description: |
-  rembg removes the background from images with pretrained segmentation
-  models (U2-Net, BiRefNet, BRIA RMBG, SAM and others) with ONNX Runtime.
-  It processes single files, whole folders, binary streams, or serves an
-  HTTP API with a browser interface. CPU support is included; NVIDIA GPU
-  support is available through the optional cuda component.
+  rembg removes the background from images with pretrained segmentation models
+  such as U2-Net, BiRefNet, BRIA RMBG and SAM. It processes single files,
+  whole folders and binary streams, or serves an HTTP API with a browser
+  interface.
 
-  **Examples**
+  **Requirements**
+
+  rembg runs on the CPU. For an NVIDIA GPU (Turing or newer), add the cuda
+  component:
+
+     sudo snap install rembg+cuda
+
+  **Getting started**
+
+  Process an image, choose a model, process a folder or start the web
+  interface:
 
      rembg i ~/Pictures/photo.jpg ~/Pictures/photo-cut.png
      rembg i -m birefnet-general -a ~/Pictures/photo.jpg out.png
      rembg p ~/Pictures/input ~/Pictures/output
-     cat photo.jpg | rembg i > photo-cut.png
      rembg s
-     rembg d bria-rmbg
 
-  **Models**
+  **Settings**
 
-  Models are downloaded on first use and kept in
-  ~/snap/rembg/common/models, which survives snap refreshes. Custom models
-  passed with model_path must be placed under ~/snap/rembg/common.
+  Models are downloaded on first use and kept in ~/snap/rembg/common/models.
+  Custom models passed with model_path must be placed in ~/snap/rembg/common.
 
-  **File access**
+  **Access**
 
-  rembg can use images in your home directory. To also use USB drives and
-  other removable media (/media, /mnt), run:
-
-     sudo snap connect rembg:removable-media
+  rembg can use images in your home directory.
 license: MIT
 grade: stable
 confinement: strict
